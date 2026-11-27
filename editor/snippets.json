@@ -1,0 +1,27 @@
+{
+  "game_rounds_start": {
+    "prefix": "game_rounds_start",
+    "body": "game_rounds_start()",
+    "description": "Game Rounds \u00b7 Advance a fixed-length round counter through scoring, disputes and finalization."
+  },
+  "game_rounds_step": {
+    "prefix": "game_rounds_step",
+    "body": "game_rounds_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Game Rounds \u00b7 Advance a fixed-length round counter through scoring, disputes and finalization."
+  },
+  "game_rounds_command": {
+    "prefix": "game_rounds_command",
+    "body": "game_rounds_command(${1:snapshot})",
+    "description": "Game Rounds \u00b7 Advance a fixed-length round counter through scoring, disputes and finalization."
+  },
+  "game_rounds_replay": {
+    "prefix": "game_rounds_replay",
+    "body": "game_rounds_replay(${1:events}, ${2:values})",
+    "description": "Game Rounds \u00b7 Advance a fixed-length round counter through scoring, disputes and finalization."
+  },
+  "Import game_rounds": {
+    "prefix": "use_game_rounds",
+    "body": "use vendor::game_rounds::game_rounds;",
+    "description": "Import the installed Game Rounds module"
+  }
+}

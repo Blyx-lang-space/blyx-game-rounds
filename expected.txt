@@ -1,0 +1,7 @@
+start_round
+confirm_score
+replay_round
+confirm_score
+next_round
+confirm_score
+close_series

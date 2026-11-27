@@ -1,0 +1,42 @@
+use std::cli;
+use vendor::game_rounds::game_rounds;
+
+fn main() {
+    let mut state = game_rounds_start();
+    state = game_rounds_step(state, "rounds", 2.0);
+    println!(game_rounds_command(state));
+    state = game_rounds_step(state, "score", 0.0);
+    println!(game_rounds_command(state));
+    state = game_rounds_step(state, "challenge", 0.0);
+    println!(game_rounds_command(state));
+    state = game_rounds_step(state, "score", 0.0);
+    println!(game_rounds_command(state));
+    state = game_rounds_step(state, "accept", 0.0);
+    println!(game_rounds_command(state));
+    state = game_rounds_step(state, "score", 0.0);
+    println!(game_rounds_command(state));
+    state = game_rounds_step(state, "accept", 0.0);
+    println!(game_rounds_command(state));
+    println!(len(game_rounds_step([], "bad", 0.0)));
+    println!(game_rounds_command(game_rounds_step(game_rounds_start(), "unrecognized", 0.0)));
+    println!(len(game_rounds_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "rounds");
+    events = args_push(events, "score");
+    events = args_push(events, "challenge");
+    events = args_push(events, "score");
+    events = args_push(events, "accept");
+    events = args_push(events, "score");
+    events = args_push(events, "accept");
+    println!(game_rounds_command(game_rounds_replay(events, [2, 0, 0, 0, 0, 0, 0])));
+    let branch_0 = game_rounds_step([0, 0, 0], "rounds", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && game_rounds_command(branch_0) == "start_round");
+    let branch_1 = game_rounds_step([1, 0, 0], "score", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && game_rounds_command(branch_1) == "confirm_score");
+    let branch_2 = game_rounds_step([2, 0, 0], "challenge", 0.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && game_rounds_command(branch_2) == "replay_round");
+    let branch_3 = game_rounds_step([2, 2, 0], "accept", 0.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && game_rounds_command(branch_3) == "next_round");
+    let branch_4 = game_rounds_step([2, 1, 0], "accept", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && game_rounds_command(branch_4) == "close_series");
+}
