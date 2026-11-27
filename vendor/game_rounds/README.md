@@ -2,7 +2,9 @@
 
 Advance a fixed-length round counter through scoring, disputes and finalization.
 
-Interactive software, games and device clients · framework · 0.1.1
+Interactive software, games and device clients · framework · 0.1.2
+
+Framework bird: Lady Amherst's pheasant male.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- rounds 2 score 0 challenge 0 score 0 accept 0 scor
 ## Try the published project
 
 ```sh
-nest demo game_rounds@0.1.1
+nest demo game_rounds@0.1.2
 blyxc native-run game_rounds-demo/main.blyx
 ```
 
-Install with `nest add game_rounds@0.1.1` and import `vendor::game_rounds::game_rounds`.
+Install with `nest add game_rounds@0.1.2` and import `vendor::game_rounds::game_rounds`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
