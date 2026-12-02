@@ -1,0 +1,65 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use game_rounds;
+
+pub fn game_rounds_verify_install() -> i64 {
+    let mut state = game_rounds_start();
+    state = game_rounds_step(state, "rounds", 2.0);
+    if (game_rounds_command(state)) != "start_round" { return 1; }
+    state = game_rounds_step(state, "score", 0.0);
+    if (game_rounds_command(state)) != "confirm_score" { return 2; }
+    state = game_rounds_step(state, "challenge", 0.0);
+    if (game_rounds_command(state)) != "replay_round" { return 3; }
+    state = game_rounds_step(state, "score", 0.0);
+    if (game_rounds_command(state)) != "confirm_score" { return 4; }
+    state = game_rounds_step(state, "accept", 0.0);
+    if (game_rounds_command(state)) != "next_round" { return 5; }
+    state = game_rounds_step(state, "score", 0.0);
+    if (game_rounds_command(state)) != "confirm_score" { return 6; }
+    state = game_rounds_step(state, "accept", 0.0);
+    if (game_rounds_command(state)) != "close_series" { return 7; }
+    if (len(game_rounds_step([], "bad", 0.0))) != 0 { return 8; }
+    if (game_rounds_command(game_rounds_step(game_rounds_start(), "unrecognized", 0.0))) != "reject" { return 9; }
+    if (len(game_rounds_replay(args_new(), [1]))) != 0 { return 10; }
+    let mut events = args_new();
+    events = args_push(events, "rounds");
+    events = args_push(events, "score");
+    events = args_push(events, "challenge");
+    events = args_push(events, "score");
+    events = args_push(events, "accept");
+    events = args_push(events, "score");
+    events = args_push(events, "accept");
+    if (game_rounds_command(game_rounds_replay(events, [2, 0, 0, 0, 0, 0, 0]))) != "close_series" { return 11; }
+    let branch_0 = game_rounds_step([0, 0, 0], "rounds", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && game_rounds_command(branch_0) == "start_round") != true { return 12; }
+    let branch_1 = game_rounds_step([1, 0, 0], "score", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && game_rounds_command(branch_1) == "confirm_score") != true { return 13; }
+    let branch_2 = game_rounds_step([2, 0, 0], "challenge", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && game_rounds_command(branch_2) == "replay_round") != true { return 14; }
+    let branch_3 = game_rounds_step([2, 2, 0], "accept", 0.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && game_rounds_command(branch_3) == "next_round") != true { return 15; }
+    let branch_4 = game_rounds_step([2, 1, 0], "accept", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && game_rounds_command(branch_4) == "close_series") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn game_rounds_check_name(code: i64) -> str {
+    if code == 1 { return "rounds 2.0: start_round"; }
+    if code == 2 { return "score 0.0: confirm_score"; }
+    if code == 3 { return "challenge 0.0: replay_round"; }
+    if code == 4 { return "score 0.0: confirm_score"; }
+    if code == 5 { return "accept 0.0: next_round"; }
+    if code == 6 { return "score 0.0: confirm_score"; }
+    if code == 7 { return "accept 0.0: close_series"; }
+    if code == 8 { return "len(game_rounds_step([], \"bad\", 0.0))"; }
+    if code == 9 { return "game_rounds_command(game_rounds_step(game_rounds_start(), \"unrecognized\", 0.0))"; }
+    if code == 10 { return "len(game_rounds_replay(args_new(), [1]))"; }
+    if code == 11 { return "game_rounds_command(game_rounds_replay(events, [2, 0, 0, 0, 0, 0, 0]))"; }
+    if code == 12 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && game_rounds_command(branch_0) == \"start_round\""; }
+    if code == 13 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && game_rounds_command(branch_1) == \"confirm_score\""; }
+    if code == 14 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && game_rounds_command(branch_2) == \"replay_round\""; }
+    if code == 15 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && game_rounds_command(branch_3) == \"next_round\""; }
+    if code == 16 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && game_rounds_command(branch_4) == \"close_series\""; }
+    ""
+}
